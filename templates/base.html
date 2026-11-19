@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CampusEvent{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ url_for('index') }}">CampusEvent</a>
+  <nav>
+    <a href="{{ url_for('index') }}">活动列表</a>
+    <a href="{{ url_for('messages') }}">站内消息</a>
+    {% if is_admin %}<a href="{{ url_for('admin') }}">管理后台</a>{% endif %}
+  </nav>
+  <form class="switcher" method="post" action="{{ url_for('switch_role') }}">
+    {% if is_admin %}
+      <button name="role" value="student">切回学生</button>
+    {% else %}
+      <select name="student_id">
+        <option value="S001" {% if current_student == 'S001' %}selected{% endif %}>S001 张三</option>
+        <option value="S002" {% if current_student == 'S002' %}selected{% endif %}>S002 李四</option>
+        <option value="S003" {% if current_student == 'S003' %}selected{% endif %}>S003 王五</option>
+      </select>
+      <button name="role" value="student">切换</button>
+      <button name="role" value="admin">管理员</button>
+    {% endif %}
+  </form>
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for category, message in msgs %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

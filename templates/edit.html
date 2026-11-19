@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}编辑活动 - CampusEvent{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>编辑活动</h1>
+  <form method="post" action="{{ url_for('edit_activity', activity_id=activity.activity_id) }}" class="grid-form">
+    <label>名称 <input name="title" value="{{ activity.title }}" required></label>
+    <label>类别 <input name="category" value="{{ activity.category }}"></label>
+    <label>开始时间 <input type="datetime-local" name="start_at" value="{{ activity.start_at|replace(' ', 'T') }}" required></label>
+    <label>地点 <input name="location" value="{{ activity.location }}"></label>
+    <label>人数上限 <input type="number" name="capacity" min="1" value="{{ activity.capacity }}" required></label>
+    <label>报名方式
+      <select name="policy_type">
+        <option value="direct" {% if activity.policy_type == 'direct' %}selected{% endif %}>直接报名</option>
+        <option value="review" {% if activity.policy_type == 'review' %}selected{% endif %}>管理员审核</option>
+      </select>
+    </label>
+    <button type="submit">保存</button>
+    <a class="btn" href="{{ url_for('index') }}">取消</a>
+  </form>
+  <p class="muted">若该活动已有有效报名，仅允许修改地点；其余字段需先取消相关报名。</p>
+</section>
+{% endblock %}

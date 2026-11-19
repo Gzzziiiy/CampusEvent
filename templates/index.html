@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}活动列表 - CampusEvent{% endblock %}
+{% block content %}
+<h1>校园活动</h1>
+
+<form class="filter" method="get" action="{{ url_for('index') }}">
+  <input type="text" name="keyword" value="{{ keyword }}" placeholder="按活动名称筛选">
+  <button type="submit">筛选</button>
+  <a class="btn" href="{{ url_for('index') }}">重置</a>
+</form>
+
+{% if is_admin %}
+<section class="card">
+  <h2>创建活动</h2>
+  <form method="post" action="{{ url_for('create_activity') }}" class="grid-form">
+    <label>名称 <input name="title" required></label>
+    <label>类别 <input name="category" value="课程"></label>
+    <label>开始时间 <input type="datetime-local" name="start_at" required></label>
+    <label>地点 <input name="location" value="待定"></label>
+    <label>人数上限 <input type="number" name="capacity" min="1" value="2" required></label>
+    <label>报名方式
+      <select name="policy_type">
+        <option value="direct">直接报名</option>
+        <option value="review">管理员审核</option>
+      </select>
+    </label>
+    <button type="submit">创建</button>
+  </form>
+</section>
+{% endif %}
+
+{% for item in items %}
+<section class="card activity">
+  <h2><a href="{{ url_for('activity_detail', activity_id=item.activity.activity_id) }}">{{ item.activity.title }}</a></h2>
+  <p>类别：{{ item.activity.category }} ｜ 时间：{{ item.activity.start_at }} ｜ 地点：{{ item.activity.location }}</p>
+  <p>报名方式：{{ policy_labels[item.activity.policy_type] }} ｜ 已通过 {{ item.stats.approved }} ｜ 待审核 {{ item.stats.pending }} ｜ 剩余 {{ item.stats.remaining }}</p>
+  {% if item.my_status %}<p class="tag">我的状态：{{ status_labels[item.my_status] }}</p>{% endif %}
+  {% if is_admin %}
+  <form class="inline" method="get" action="{{ url_for('edit_activity', activity_id=item.activity.activity_id) }}">
+    <button type="submit">编辑</button>
+  </form>
+  <form class="inline" method="post" action="{{ url_for('delete_activity', activity_id=item.activity.activity_id) }}">
+    <button class="danger" type="submit">删除活动</button>
+  </form>
+  {% endif %}
+</section>
+{% else %}
+<p>暂无活动。</p>
+{% endfor %}
+{% endblock %}

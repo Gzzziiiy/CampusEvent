@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Microsoft YaHei", system-ui, sans-serif; background: #f5f6f8; color: #222; }
+header { background: #fff; border-bottom: 1px solid #e2e4e8; padding: 12px 24px; display: flex; align-items: center; gap: 24px; }
+.brand { font-weight: 700; font-size: 20px; color: #2563eb; text-decoration: none; }
+nav { display: flex; gap: 16px; }
+nav a { color: #333; text-decoration: none; }
+.switcher { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+.card { background: #fff; border: 1px solid #e2e4e8; border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; }
+.card h2 { margin-top: 0; font-size: 18px; }
+.card.unread { border-left: 4px solid #2563eb; }
+.flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; background: #eef2ff; }
+.flash.error { background: #fee2e2; color: #991b1b; }
+.flash.ok { background: #dcfce7; color: #166534; }
+.tag { display: inline-block; background: #eef2ff; padding: 4px 10px; border-radius: 999px; }
+.muted { color: #666; font-size: 13px; }
+button, .btn { background: #2563eb; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+button.danger { background: #dc2626; }
+.filter { display: flex; gap: 8px; margin-bottom: 18px; }
+.grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-form label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+input, select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; width: 100%; }
+.inline { display: inline-block; margin-right: 8px; }
