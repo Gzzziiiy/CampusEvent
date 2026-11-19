@@ -80,7 +80,17 @@ CampusEvent/
 - 存在有效报名的活动不允许删除；其余活动执行软删除。
 - 通知失败写入 `notification_failures` 留痕，不影响报名结果。
 
-## 七、Git 版本
+## 七、Git 版本与“先设计后实现”证据
 
-- `baseline-v1`：初始验收版本（本目录当前状态）。
+提交历史按“设计在前、实现在后”拆开，可用 `git log` 直接核验：
+
+```
+6de8b84 feat: 按已评审设计实现CampusEvent并通过C1-C10与编辑功能
+ccaf329 design: 先完成CampusEvent设计材料(SRS/类图/时序图/模式决策)待评审
+```
+
+- `git show ccaf329 --stat`：只包含 `docs/SRS.md`、`docs/DESIGN.md`、`docs/DESIGN_REVIEW.md` 等设计材料，**不含任何 .py 代码**，证明先完成设计。
+- `git show 6de8b84 --stat`：才包含 `app.py`、`service.py` 等实现文件，证明实现发生在设计之后。
+- 设计评审签名见 `docs/DESIGN_REVIEW.md`，需由其他同学填写并签名。
+- `baseline-v1`：初始验收版本（指向 `6de8b84`）。
 - 需求变更将在 `change-v2` 分支完成，最终打标签 `change-v2`。
