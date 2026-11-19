@@ -65,6 +65,8 @@ CampusEvent/
 ├── docs/
 │   ├── SRS.md              # 初始需求分析
 │   ├── DESIGN.md           # 设计文档（类图/时序图/模式说明）
+│   ├── 设计任务A-D.md      # 严格对应指导书3.3节四项任务的说明书
+│   ├── DESIGN_REVIEW.md    # 设计评审与签名表
 │   ├── TEST_RECORD.md      # 验收记录
 │   └── CHANGE_ANALYSIS_TEMPLATE.md
 ├── AI_DEV_LOG.md           # AI 协作记录
