@@ -1,0 +1,17 @@
+test_activity_edit_and_guard (test_app.CampusEventAcceptanceTest.test_activity_edit_and_guard) ... ok
+test_c10_data_persists_after_new_connection (test_app.CampusEventAcceptanceTest.test_c10_data_persists_after_new_connection) ... ok
+test_c1_create_direct_activity (test_app.CampusEventAcceptanceTest.test_c1_create_direct_activity) ... ok
+test_c2_direct_registration_auto_approved_and_notified (test_app.CampusEventAcceptanceTest.test_c2_direct_registration_auto_approved_and_notified) ... ok
+test_c3_duplicate_active_registration_rejected (test_app.CampusEventAcceptanceTest.test_c3_duplicate_active_registration_rejected) ... ok
+test_c4_capacity_limit (test_app.CampusEventAcceptanceTest.test_c4_capacity_limit) ... ok
+test_c5_review_registration_pending (test_app.CampusEventAcceptanceTest.test_c5_review_registration_pending) ... ok
+test_c6_approve_generates_notification (test_app.CampusEventAcceptanceTest.test_c6_approve_generates_notification) ... ok
+test_c7_reject_generates_notification (test_app.CampusEventAcceptanceTest.test_c7_reject_generates_notification) ... ok
+test_c8_approval_rechecks_capacity (test_app.CampusEventAcceptanceTest.test_c8_approval_rechecks_capacity) ... ok
+test_c9_cancel_updates_status_and_stats (test_app.CampusEventAcceptanceTest.test_c9_cancel_updates_status_and_stats) ... ok
+test_web_index_and_messages (test_app.CampusEventAcceptanceTest.test_web_index_and_messages) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.869s
+
+OK
