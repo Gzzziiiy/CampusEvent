@@ -92,3 +92,39 @@ RegistrationPolicy / NotificationService 职责；确认名额检查属于公共
 - 无真实鉴权，仅演示账号切换。
 - 通知为进程内事件分发，不支持跨进程消息队列。
 - 活动已有有效报名时，编辑只允许改地点（名称/时间/容量/报名方式被锁定），避免统计与规则不一致。
+
+## 七、云端部署记录
+
+验收通过后，将系统部署至公网，使教师可远程访问，不依赖答辩现场电脑。此步骤复用实验一的阿里云 ECS。
+
+**环境**：阿里云 ECS，华东1（杭州），2 核 2G，Ubuntu 22.04.5 LTS，公网 IP `121.43.32.48`，Python 3.10.12。实验一 StudyTask 已占用 8000 端口，本系统使用独立端口 8001，两者共存于同一台服务器。
+
+**部署过程**（由 AI 编写 `deploy_to_server.py` 通过 SSH/SFTP 自动执行，学生在阿里云控制台提供 root 密码并放行安全组端口）：
+
+| 步骤 | 执行内容 | 结果 |
+|---|---|---|
+| 1 | SSH 连接 root@121.43.32.48，检查 Python 环境 | 连接成功，Python 3.10.12 |
+| 2 | 创建 `/opt/campusevent`，SFTP 上传 12 个源码文件 | 上传成功 |
+| 3 | `python3 -m venv .venv` + 阿里云镜像装 `flask gunicorn` | 依赖安装成功 |
+| 4 | 设置 `CAMPUSEVENT_DB` 初始化数据库并写入演示数据 | ACTIVITIES 2 |
+| 5 | 编写 `/etc/systemd/system/campusevent.service`，`enable --now` | active + enabled |
+| 6 | 云端本机 `curl 127.0.0.1:8001` | HTTP 200 |
+| 7 | 云端复跑 12 条自动化测试 | Ran 12 tests ... OK |
+| 8 | 控制台安全组放行 TCP 8000/8001 | 外网可访问 |
+
+systemd 单元关键配置：
+
+```ini
+[Service]
+WorkingDirectory=/opt/campusevent
+Environment="CAMPUSEVENT_DB=/opt/campusevent/campus.db"
+ExecStart=/opt/campusevent/.venv/bin/gunicorn -w 2 -b 0.0.0.0:8001 app:app
+Restart=always
+RestartSec=3
+```
+
+**为什么用 gunicorn + systemd**：`app.run()` 是开发服务器，单进程、无守护，且 debug 模式会暴露源码与调试器；gunicorn 多进程配合 systemd 才具备崩溃自动拉起与开机自启能力，这是"部署"与"本机能跑"的区别。
+
+**为什么换端口而不是复用 8000**：实验一 StudyTask 已通过 8000 端口对外提供访问并写入其实验报告，若停掉会使其在线证据失效。改用 8001 并新增安全组规则，可使两个实验的在线地址同时有效。
+
+**在线访问地址**：<http://121.43.32.48:8001>

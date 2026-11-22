@@ -4,6 +4,8 @@
 
 技术栈：Python 3 + Flask + SQLite + Jinja2 + 原生 HTML/CSS。
 
+**在线访问地址（云服务器）：<http://121.43.32.48:8001>**（阿里云 ECS，7×24 运行；本地运行为 <http://127.0.0.1:5001>）
+
 设计说明见 `docs/DESIGN.md`（含 UML 类图、两张时序图、策略模式与观察者模式说明），需求见 `docs/SRS.md`。
 
 ## 一、环境要求
@@ -70,6 +72,7 @@ CampusEvent/
 │   ├── TEST_RECORD.md      # 验收记录
 │   └── CHANGE_ANALYSIS_TEMPLATE.md
 ├── AI_DEV_LOG.md           # AI 协作记录
+├── deploy_to_server.py     # 云服务器一键部署脚本
 ├── requirements.txt
 └── README.md
 ```
@@ -96,3 +99,28 @@ ccaf329 design: 先完成CampusEvent设计材料(SRS/类图/时序图/模式决�
 - 设计评审签名见 `docs/DESIGN_REVIEW.md`，需由其他同学填写并签名。
 - `baseline-v1`：初始验收版本（指向 `6de8b84`）。
 - 需求变更将在 `change-v2` 分支完成，最终打标签 `change-v2`。
+
+## 八、云服务器部署
+
+访问地址：<http://121.43.32.48:8001>
+
+| 项 | 内容 |
+|---|---|
+| 云服务器 | 阿里云 ECS，华东1（杭州），2 核 2G，Ubuntu 22.04.5 LTS |
+| 公网 IP | 121.43.32.48 |
+| 应用目录 | `/opt/campusevent` |
+| 端口 | 8001（实验一 StudyTask 占用 8000，两者互不干扰） |
+| Python | 3.10.12，依赖装在 `/opt/campusevent/.venv` |
+| 运行方式 | gunicorn 2 进程，监听 `0.0.0.0:8001` |
+| 服务管理 | systemd 服务名 `campusevent`，开机自启、崩溃自动拉起 |
+| 数据库 | `/opt/campusevent/campus.db`，由环境变量 `CAMPUSEVENT_DB` 指定 |
+
+服务管理命令：
+
+```bash
+systemctl status campusevent     # 查看状态
+systemctl restart campusevent    # 重启
+journalctl -u campusevent -f     # 实时日志
+```
+
+部署脚本为项目根目录的 `deploy_to_server.py`，通过 SSH/SFTP 自动完成上传源码、安装依赖、初始化演示数据、配置 systemd 与验证。云端已复跑 12 条测试全部通过。前置条件：阿里云安全组入方向放行 TCP 8001（授权对象 0.0.0.0/0）。
