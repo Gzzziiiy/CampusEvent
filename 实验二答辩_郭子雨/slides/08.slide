@@ -1,0 +1,49 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Microsoft YaHei, Source Han Sans, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', padding: '0 60px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <Box style={{ width: 34, height: 34, borderRadius: 8, background: '#3D7BD9', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial, sans-serif' }}>03</Text>
+      </Box>
+      <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>设计先行的证据链</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '28px 60px 0 60px', flexDirection: 'column' }}>
+      <Text style={{ fontSize: 31, fontWeight: 'bold', color: '#1A2230', paddingBottom: 12, borderBottom: '1px solid #D6DCE5' }}>先设计、后编码，全过程可核验</Text>
+      {/* 左：Git时间线  右：评审+截图 */}
+      <Box style={{ flexDirection: 'row', gap: 22, marginTop: 22, flex: 1 }}>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1E4FA8' }}>Git 提交时间线</Text>
+          <Box style={{ background: '#F7F9FC', borderRadius: 10, padding: '14px 18px', border: '1px solid #E5E7EB', flexDirection: 'column', gap: 0 }}>
+            <Box style={{ flexDirection: 'row', gap: 14, paddingBottom: 14, borderBottom: '1px dashed #D6DCE5' }}>
+              <Box style={{ width: 12, height: 12, borderRadius: 6, background: '#1E4FA8', marginTop: 5 }} />
+              <Box style={{ flexDirection: 'column', gap: 5 }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230', fontFamily: 'Arial, sans-serif' }}>ccaf329 · design</Text>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.45 }}>仅含 SRS、类图、时序图与评审表，<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>无任何 .py 文件</span>。</Text>
+              </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 14, paddingTop: 14 }}>
+              <Box style={{ width: 12, height: 12, borderRadius: 6, background: '#3D7BD9', marginTop: 5 }} />
+              <Box style={{ flexDirection: 'column', gap: 5 }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230', fontFamily: 'Arial, sans-serif' }}>6de8b84 · feat（baseline-v1）</Text>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.45 }}>才出现 app.py、service.py 等实现文件，并通过 C1~C10 全部用例。</Text>
+              </Box>
+            </Box>
+          </Box>
+          <Box style={{ background: '#F0F5FC', borderRadius: 10, padding: '14px 18px', borderLeft: '4px solid #1E4FA8' }}>
+            <Text style={{ fontSize: 16, color: '#0E3F8C', lineHeight: 1.5 }}>评审人陈倩林（242806010126）逐项通过并签名，确认设计阶段完成后才进入实现。</Text>
+          </Box>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 12 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1E4FA8' }}>通知机制运行证据（站内消息）</Text>
+          <Box style={{ background: '#FFFFFF', borderRadius: 10, border: '1px solid #D6E4F7', padding: 8, flex: 1, justifyContent: 'center' }}>
+            <Image src="assets/messages.png" style={{ width: '100%', height: 200, objectFit: 'contain' }} />
+          </Box>
+          <Text style={{ fontSize: 15, color: '#8B97A8', lineHeight: 1.5 }}>线上站内消息页：报名提交后自动生成通知，证明事件分发与通知写入在云端正常工作。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, padding: '0 60px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>软件工程 · 实验二 · CampusEvent</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold', fontFamily: 'Arial, sans-serif' }}>08</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,55 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Microsoft YaHei, Source Han Sans, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', padding: '0 60px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <Box style={{ width: 34, height: 34, borderRadius: 8, background: '#3D7BD9', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial, sans-serif' }}>04</Text>
+      </Box>
+      <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>学生本人实操验收截图</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '22px 60px 0 60px', flexDirection: 'column' }}>
+      <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#1A2230', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>云端真实操作，与测试记录相互印证</Text>
+      <Text style={{ fontSize: 15, color: '#8B97A8', marginTop: 8 }}>在 http://121.43.32.48:8001 上逐条执行 C1、C2、C4、C5、C6 并截取真实界面。</Text>
+      {/* 上排 3 张 */}
+      <Box style={{ flexDirection: 'row', gap: 12, marginTop: 16 }}>
+        {[
+          { img: 'assets/case_c1.png', tag: 'C1 · 创建活动', color: '#1E4FA8' },
+          { img: 'assets/case_c2.png', tag: 'C2 · 报名成功', color: '#1E4FA8' },
+          { img: 'assets/case_c4.png', tag: 'C4 · 名额已满', color: '#D9534F' },
+        ].map((x, i) => (
+          <Box key={i} style={{ flex: 1, flexDirection: 'column', gap: 6 }}>
+            <Box style={{ background: x.color, borderRadius: 6, padding: '5px 12px' }}>
+              <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>{x.tag}</Text>
+            </Box>
+            <Box style={{ border: '1px solid #D6E4F7', borderRadius: 6, padding: 4, background: '#FFFFFF' }}>
+              <Image src={x.img} style={{ width: '100%', height: 148, objectFit: 'cover', objectPosition: 'top' }} />
+            </Box>
+          </Box>
+        ))}
+      </Box>
+      {/* 下排 2 张 */}
+      <Box style={{ flexDirection: 'row', gap: 12, marginTop: 16 }}>
+        {[
+          { img: 'assets/case_c5.png', tag: 'C5 · 待审核状态', color: '#1E4FA8' },
+          { img: 'assets/case_c6.png', tag: 'C6 · 管理员批准', color: '#1E4FA8' },
+        ].map((x, i) => (
+          <Box key={i} style={{ flex: 1, flexDirection: 'column', gap: 6 }}>
+            <Box style={{ background: x.color, borderRadius: 6, padding: '5px 12px' }}>
+              <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>{x.tag}</Text>
+            </Box>
+            <Box style={{ border: '1px solid #D6E4F7', borderRadius: 6, padding: 4, background: '#FFFFFF' }}>
+              <Image src={x.img} style={{ width: '100%', height: 148, objectFit: 'cover', objectPosition: 'top' }} />
+            </Box>
+          </Box>
+        ))}
+        <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '16px 18px', borderLeft: '4px solid #1E4FA8', flexDirection: 'column', justifyContent: 'center', gap: 10 }}>
+          <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 28, height: 28 }} />
+          <Text style={{ fontSize: 17, color: '#0E3F8C', lineHeight: 1.55 }}>五张截图覆盖<span style={{ fontWeight: 'bold' }}>创建、报名、名额校验、审核、批准</span>关键路径，证明系统核心流程在云端可用。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, padding: '0 60px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>软件工程 · 实验二 · CampusEvent</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold', fontFamily: 'Arial, sans-serif' }}>10</Text>
+    </Box>
+  </Box>
+</Slide>

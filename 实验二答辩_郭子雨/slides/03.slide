@@ -1,0 +1,31 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Microsoft YaHei, Source Han Sans, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%', flexDirection: 'column' }}>
+    {/* 页眉 */}
+    <Box style={{ height: 72, background: '#1E4FA8', padding: '0 60px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <Box style={{ width: 34, height: 34, borderRadius: 8, background: '#3D7BD9', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial, sans-serif' }}>01</Text>
+      </Box>
+      <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>实验目标与需求范围</Text>
+    </Box>
+    {/* 内容区 */}
+    <Box style={{ flex: 1, padding: '44px 60px 0 60px', flexDirection: 'column' }}>
+      <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1A2230', paddingBottom: 18, borderBottom: '1px solid #D6DCE5' }}>从业务需求到可验证的设计</Text>
+      <Text style={{ fontSize: 22, color: '#4A5568', lineHeight: 1.7, marginTop: 30 }}>
+        本实验要求在掌握面向对象设计方法的基础上，从业务需求中识别领域对象、业务服务及其职责边界，绘制 UML 类图；理解并应用<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>策略模式、观察者模式</span>与 SOLID 设计原则。核心要求是学生先完成设计决策，再指导 AI 按设计实现系统——AI 生成设计初稿，学生逐项核对、修改，并经同班同学评审签名后方可进入编码阶段。
+      </Text>
+      <Text style={{ fontSize: 22, color: '#4A5568', lineHeight: 1.7, marginTop: 20 }}>
+        初始版本实现管理员发布活动、学生浏览并报名两类核心流程，支持<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>直接报名</span>与<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>管理员审核</span>两种方式，结果通过站内消息通知。功能性需求 P2-F01 至 P2-F08 覆盖活动管理、报名策略、审批、状态管理与统计八个模块。验收以指导书 3.5 节 C1 至 C10 用例为依据，版本以 Git 标签 baseline-v1 封存。
+      </Text>
+      {/* 底部强调条 */}
+      <Box style={{ marginTop: 32, background: '#F0F5FC', borderLeft: '5px solid #1E4FA8', padding: '18px 24px', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <FAIcon name='quote-left' style={{ fill: '#1E4FA8', width: 24, height: 24 }} />
+        <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold' }}>设计先行、可核验、可回归——是本实验贯穿始终的三条主线。</Text>
+      </Box>
+    </Box>
+    {/* 页脚 */}
+    <Box style={{ height: 40, padding: '0 60px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>软件工程 · 实验二 · CampusEvent</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold', fontFamily: 'Arial, sans-serif' }}>03</Text>
+    </Box>
+  </Box>
+</Slide>

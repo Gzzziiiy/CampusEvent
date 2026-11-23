@@ -1,0 +1,31 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Microsoft YaHei, Source Han Sans, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%', flexDirection: 'row' }}>
+    {/* 左侧深蓝竖栏 */}
+    <Box style={{ width: 340, height: '100%', background: '#0E3F8C', padding: '72px 40px', flexDirection: 'column' }}>
+      <Text style={{ fontSize: 20, color: '#9FC0EC', letterSpacing: 4, fontFamily: 'Arial, sans-serif' }}>CONTENTS</Text>
+      <Text style={{ fontSize: 64, fontWeight: 'bold', color: '#FFFFFF', marginTop: 16 }}>目录</Text>
+      <Box style={{ width: 64, height: 5, background: '#FFC107', marginTop: 24, borderRadius: 3 }} />
+      <Text style={{ fontSize: 18, color: '#D6E4F7', marginTop: 40, lineHeight: 1.7 }}>
+        从需求出发，以设计驱动实现，<br />用测试与部署完成闭环验证。
+      </Text>
+    </Box>
+    {/* 右侧条目 */}
+    <Box style={{ flex: 1, padding: '64px 60px', flexDirection: 'column', justifyContent: 'space-between' }}>
+      {[
+        { n: '01', t: '实验目标与系统架构', d: '需求范围、验收依据与四层架构' },
+        { n: '02', t: '学生主导的核心设计', d: '类图职责、策略模式与观察者模式' },
+        { n: '03', t: '设计先行的证据链', d: 'Git 提交顺序、评审签名与人工决策' },
+        { n: '04', t: '测试验收与云端部署', d: '12 条用例全通过，系统上线可访问' },
+        { n: '05', t: '结果分析与反思', d: '模式收益、局限与改进方向' },
+      ].map((item, i) => (
+        <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 24, padding: '18px 20px', background: i === 1 ? '#F0F5FC' : '#FFFFFF', borderRadius: 10, border: i === 1 ? '1px solid #E8EFF8' : '1px solid #F0F0F0' }}>
+          <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#1E4FA8', width: 62, fontFamily: 'Arial, sans-serif' }}>{item.n}</Text>
+          <Box style={{ flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#1A2230' }}>{item.t}</Text>
+            <Text style={{ fontSize: 17, color: '#8B97A8' }}>{item.d}</Text>
+          </Box>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,41 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Microsoft YaHei, Source Han Sans, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', padding: '0 60px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <Box style={{ width: 34, height: 34, borderRadius: 8, background: '#3D7BD9', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial, sans-serif' }}>01</Text>
+      </Box>
+      <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>系统架构与分层设计</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '32px 60px 0 60px', flexDirection: 'column' }}>
+      <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230', paddingBottom: 14, borderBottom: '1px solid #D6DCE5' }}>四层结构：职责单一，依赖向下</Text>
+      <Box style={{ flex: 1, flexDirection: 'column', justifyContent: 'space-between', marginTop: 24, marginBottom: 8 }}>
+        {[
+          { icon: 'desktop', n: '01', t: '路由层', f: 'app.py', d: '接收 HTTP 请求、身份切换、参数校验与结果反馈，不包含任何业务规则。', c: '#1E4FA8' },
+          { icon: 'cogs', n: '02', t: '业务服务层', f: 'service.py', d: 'ActivityService 与 RegistrationService 集中处理名额检查、重复报名、审批与取消，并通过策略抽象与事件机制提供扩展点。', c: '#2C5FB8' },
+          { icon: 'cube', n: '03', t: '领域模型层', f: 'domain.py', d: '定义 Student、Activity、Registration、Message 四类领域对象及状态、策略枚举，只保存数据，不依赖 Web 框架。', c: '#3D7BD9' },
+          { icon: 'database', n: '04', t: '持久化层', f: 'repository.py', d: '统一管理 SQLite 连接与增删改查，用 contextlib.closing 显式关闭连接，避免文件句柄未释放导致的锁文件问题。', c: '#5B93DE' },
+        ].map((item, i) => (
+          <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 20, padding: '14px 22px', background: '#F7F9FC', borderRadius: 10, border: '1px solid #E5E7EB', minHeight: 96 }}>
+            <Box style={{ width: 54, height: 54, borderRadius: 12, background: item.c, justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name={item.icon} style={{ fill: '#FFFFFF', width: 26, height: 26 }} />
+            </Box>
+            <Box style={{ width: 150, flexDirection: 'column', gap: 4 }}>
+              <Text style={{ fontSize: 12, color: '#8B97A8', fontFamily: 'Arial, sans-serif' }}>LAYER {item.n}</Text>
+              <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1A2230' }}>{item.t}</Text>
+            </Box>
+            <Box style={{ width: 150 }}>
+              <Text style={{ fontSize: 16, color: item.c, fontFamily: 'Arial, sans-serif', fontWeight: 'bold' }}>{item.f}</Text>
+            </Box>
+            <Box style={{ flex: 1 }}>
+              <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.5 }}>{item.d}</Text>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+    <Box style={{ height: 40, padding: '0 60px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>软件工程 · 实验二 · CampusEvent</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold', fontFamily: 'Arial, sans-serif' }}>04</Text>
+    </Box>
+  </Box>
+</Slide>

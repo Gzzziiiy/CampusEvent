@@ -1,0 +1,46 @@
+=== boot pid=36000 ts=2026-11-23 14:35:36.347 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js create D:/CampusEvent/实验二答辩_郭子雨/实验二答辩_郭子雨.pptx ===
+[2026-11-23 14:35:36.345] [INFO ] [pid=36000] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+=== boot pid=17116 ts=2026-11-23 14:37:15.694 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/01.slide --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:37:15.691] [INFO ] [pid=17116] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:37:15.746] [INFO ] [pid=17116] [slide-version] fileId=F706B25E version=0 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=28904 ts=2026-11-23 14:37:54.447 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/02.slide --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:37:54.444] [INFO ] [pid=28904] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:37:54.485] [INFO ] [pid=28904] [slide-version] fileId=F706B25E version=1 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=40076 ts=2026-11-23 14:38:40.865 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/03.slide --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:38:40.863] [INFO ] [pid=40076] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:38:40.903] [INFO ] [pid=40076] [slide-version] fileId=F706B25E version=2 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=12504 ts=2026-11-23 14:39:36.360 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/04.slide --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:39:36.356] [INFO ] [pid=12504] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:39:36.400] [INFO ] [pid=12504] [slide-version] fileId=F706B25E version=3 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=41356 ts=2026-11-23 14:40:40.249 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/05.slide --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:40:40.246] [INFO ] [pid=41356] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:40:40.283] [INFO ] [pid=41356] [slide-version] fileId=F706B25E version=4 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=18100 ts=2026-11-23 14:41:12.471 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/06.slide --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:41:12.468] [INFO ] [pid=18100] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:41:12.508] [INFO ] [pid=18100] [slide-version] fileId=F706B25E version=5 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=6876 ts=2026-11-23 14:41:44.179 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/07.slide --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:41:44.177] [INFO ] [pid=6876] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:41:44.220] [INFO ] [pid=6876] [slide-version] fileId=F706B25E version=6 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=3732 ts=2026-11-23 14:42:17.331 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/08.slide --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:42:17.329] [INFO ] [pid=3732] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:42:17.369] [INFO ] [pid=3732] [slide-version] fileId=F706B25E version=7 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=3360 ts=2026-11-23 14:42:47.838 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/08.slide --page-index 7 --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:42:47.835] [INFO ] [pid=3360] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:42:47.877] [INFO ] [pid=3360] [slide-version] fileId=F706B25E version=8 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=1080 ts=2026-11-23 14:43:25.188 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/09.slide --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:43:25.184] [INFO ] [pid=1080] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:43:25.229] [INFO ] [pid=1080] [slide-version] fileId=sid_mwsw version=0 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=10808 ts=2026-11-23 14:43:59.553 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/10.slide --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:43:59.550] [INFO ] [pid=10808] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:43:59.590] [INFO ] [pid=10808] [slide-version] fileId=sid_mwsw version=1 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=13556 ts=2026-11-23 14:44:27.981 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/11.slide --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:44:27.979] [INFO ] [pid=13556] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:44:28.018] [INFO ] [pid=13556] [slide-version] fileId=sid_mwsw version=2 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=46464 ts=2026-11-23 14:45:21.641 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/12.slide --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:45:21.639] [INFO ] [pid=46464] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:45:21.685] [INFO ] [pid=46464] [slide-version] fileId=sid_mwsw version=3 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=20900 ts=2026-11-23 14:46:01.460 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl 实验二答辩_郭子雨.pptx --dsl-file slides/13.slide --project-dir D:/CampusEvent/实验二答辩_郭子雨 ===
+[2026-11-23 14:46:01.457] [INFO ] [pid=20900] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:46:01.496] [INFO ] [pid=20900] [slide-version] fileId=sid_mwsw version=4 filePath=D:\CampusEvent\实验二答辩_郭子雨\实验二答辩_郭子雨.pptx
+=== boot pid=25380 ts=2026-11-23 14:46:11.576 cwd=D:\CampusEvent\实验二答辩_郭子雨 argv=C:\Users\26377\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js inspect 实验二答辩_郭子雨.pptx --out C:/Users/26377/WorkBuddy/2026-11-19-14-05-27/ppt_check.md ===
+[2026-11-23 14:46:11.570] [INFO ] [pid=25380] [server-url] baseUrl=http://127.0.0.1:39099 source=env

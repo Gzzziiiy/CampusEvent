@@ -1,0 +1,52 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Microsoft YaHei, Source Han Sans, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', padding: '0 60px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <Box style={{ width: 34, height: 34, borderRadius: 8, background: '#3D7BD9', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial, sans-serif' }}>05</Text>
+      </Box>
+      <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>结果分析与反思</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '28px 60px 0 60px', flexDirection: 'column' }}>
+      <Text style={{ fontSize: 31, fontWeight: 'bold', color: '#1A2230', paddingBottom: 12, borderBottom: '1px solid #D6DCE5' }}>模式有收益，也有代价；AI 输出必须验证</Text>
+      <Box style={{ flexDirection: 'row', gap: 18, marginTop: 22, flex: 1 }}>
+        <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 12, padding: '20px 20px', border: '1px solid #D6E4F7', flexDirection: 'column', gap: 12 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <Box style={{ width: 42, height: 42, borderRadius: 10, background: '#1E4FA8', justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name='chart-line' style={{ fill: '#FFFFFF', width: 22, height: 22 }} />
+            </Box>
+            <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>设计收益</Text>
+          </Box>
+          <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>报名规则变化被隔离在策略实现中，通知机制变化被隔离在观察者中，核心流程保持稳定。新增报名方式只需新增策略类并注册，服务无需修改，<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>体现开闭原则</span>。</Text>
+          <Text style={{ fontSize: 15, color: '#8B97A8', marginTop: 'auto' }}>收益：扩展点清晰，改动局部化</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F7F9FC', borderRadius: 12, padding: '20px 20px', border: '1px solid #E5E7EB', flexDirection: 'column', gap: 12 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <Box style={{ width: 42, height: 42, borderRadius: 10, background: '#3D7BD9', justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name='exclamation-triangle' style={{ fill: '#FFFFFF', width: 22, height: 22 }} />
+            </Box>
+            <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>尚存局限</Text>
+          </Box>
+          <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>系统无真实鉴权，仅限课程演示；通知为进程内事件分发，不支持跨进程；活动已有有效报名时编辑受字段限制。这些局限均已在设计文档中如实记录，<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>不回避、不夸大</span>。</Text>
+          <Text style={{ fontSize: 15, color: '#8B97A8', marginTop: 'auto' }}>代价：模式带来额外的类与间接层</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F7F9FC', borderRadius: 12, padding: '20px 20px', border: '1px solid #E5E7EB', flexDirection: 'column', gap: 12 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <Box style={{ width: 42, height: 42, borderRadius: 10, background: '#D9534F', justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name='lightbulb' style={{ fill: '#FFFFFF', width: 22, height: 22 }} />
+            </Box>
+            <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>问题与反思</Text>
+          </Box>
+          <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>AI 生成代码「看似合理」却语义错误：数据库连接未关闭，只有真实运行才暴露。反思是——<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>AI 输出是待验证产物</span>，不能以生成完成替代验收；模糊需求必须在编码前转化为可判定规则。</Text>
+          <Text style={{ fontSize: 15, color: '#8B97A8', marginTop: 'auto' }}>反思：验收靠可执行用例，不靠信任</Text>
+        </Box>
+      </Box>
+      <Box style={{ marginTop: 18, background: '#0E3F8C', borderRadius: 8, padding: '12px 22px' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>后续：待教师发布变更单后，从 baseline-v1 建 change-v2，先做影响分析再改代码，形成两版可对照证据。</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, padding: '0 60px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>软件工程 · 实验二 · CampusEvent</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold', fontFamily: 'Arial, sans-serif' }}>12</Text>
+    </Box>
+  </Box>
+</Slide>

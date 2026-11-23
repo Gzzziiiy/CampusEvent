@@ -1,0 +1,58 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Microsoft YaHei, Source Han Sans, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', padding: '0 60px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <Box style={{ width: 34, height: 34, borderRadius: 8, background: '#3D7BD9', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial, sans-serif' }}>02</Text>
+      </Box>
+      <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>设计任务 C · 解耦报名业务与通知机制</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '28px 60px 0 60px', flexDirection: 'column' }}>
+      <Text style={{ fontSize: 31, fontWeight: 'bold', color: '#1A2230', paddingBottom: 12, borderBottom: '1px solid #D6DCE5' }}>报名业务发布事件，通知机制独立订阅</Text>
+      <Text style={{ fontSize: 16, color: '#8B97A8', marginTop: 12 }}>报名代码中不出现消息写入语句；无需引入消息队列，用进程内事件分发即可满足需求。</Text>
+      {/* 流程图 */}
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 26 }}>
+        <Box style={{ flex: 1, background: '#1E4FA8', borderRadius: 12, padding: '20px 16px', flexDirection: 'column', alignItems: 'center', gap: 10, minHeight: 128 }}>
+          <FAIcon name='clipboard-check' style={{ fill: '#FFFFFF', width: 30, height: 30 }} />
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>报名业务</Text>
+          <Text style={{ fontSize: 14, color: '#D6E4F7', textAlign: 'center' }}>状态变更后发布 DomainEvent</Text>
+        </Box>
+        <FAIcon name='arrow-right' style={{ fill: '#3D7BD9', width: 28, height: 28 }} />
+        <Box style={{ flex: 1, background: '#3D7BD9', borderRadius: 12, padding: '20px 16px', flexDirection: 'column', alignItems: 'center', gap: 10, minHeight: 128 }}>
+          <FAIcon name='random' style={{ fill: '#FFFFFF', width: 30, height: 30 }} />
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>EventDispatcher</Text>
+          <Text style={{ fontSize: 14, color: '#E8EFF8', textAlign: 'center' }}>分发给已订阅的观察者</Text>
+        </Box>
+        <FAIcon name='arrow-right' style={{ fill: '#3D7BD9', width: 28, height: 28 }} />
+        <Box style={{ flex: 1, background: '#5B93DE', borderRadius: 12, padding: '20px 16px', flexDirection: 'column', alignItems: 'center', gap: 10, minHeight: 128 }}>
+          <FAIcon name='envelope' style={{ fill: '#FFFFFF', width: 30, height: 30 }} />
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>MessageNotifier</Text>
+          <Text style={{ fontSize: 14, color: '#E8EFF8', textAlign: 'center' }}>写入站内消息表</Text>
+        </Box>
+      </Box>
+      {/* 两个必答题 */}
+      <Box style={{ flexDirection: 'row', gap: 18, marginTop: 26 }}>
+        <Box style={{ flex: 1, background: '#F7F9FC', borderRadius: 12, padding: '18px 20px', border: '1px solid #E5E7EB', flexDirection: 'column', gap: 10, minHeight: 150 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <FAIcon name='question-circle' style={{ fill: '#D9534F', width: 24, height: 24 }} />
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1A2230' }}>通知失败是否影响报名事务？</Text>
+          </Box>
+          <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.55 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>不回滚。</span>异常被捕获后写入 notification_failures 表留痕，报名照常提交——符合附录 B「通知失败不得导致报名无声消失」的规则。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F7F9FC', borderRadius: 12, padding: '18px 20px', border: '1px solid #E5E7EB', flexDirection: 'column', gap: 10, minHeight: 150 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <FAIcon name='question-circle' style={{ fill: '#D9534F', width: 24, height: 24 }} />
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1A2230' }}>如何避免重复通知？</Text>
+          </Box>
+          <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.55 }}>消息表的 <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>event_key 唯一约束</span>从数据库层面保证同一事件只写一条消息，即使事件被重复分发也不会重复。</Text>
+        </Box>
+      </Box>
+      <Box style={{ marginTop: 18, background: '#0E3F8C', borderRadius: 8, padding: '12px 22px' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>收益：通知方式的变化被隔离在观察者中，报名核心流程不随之改动。</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, padding: '0 60px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>软件工程 · 实验二 · CampusEvent</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold', fontFamily: 'Arial, sans-serif' }}>07</Text>
+    </Box>
+  </Box>
+</Slide>

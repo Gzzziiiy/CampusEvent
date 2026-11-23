@@ -1,0 +1,57 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Microsoft YaHei, Source Han Sans, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', padding: '0 60px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <Box style={{ width: 34, height: 34, borderRadius: 8, background: '#3D7BD9', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial, sans-serif' }}>02</Text>
+      </Box>
+      <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>设计任务 A · 职责识别与 UML 类图</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '30px 60px 0 60px', flexDirection: 'column' }}>
+      <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230', paddingBottom: 14, borderBottom: '1px solid #D6DCE5' }}>实体只存数据，服务才处理规则</Text>
+      {/* 上排：四类领域对象 */}
+      <Text style={{ fontSize: 18, color: '#1E4FA8', fontWeight: 'bold', marginTop: 20, marginBottom: 10 }}>领域对象（数据职责）</Text>
+      <Box style={{ flexDirection: 'row', gap: 14 }}>
+        {[
+          { t: 'Student', d: '学生标识与姓名', icon: 'user' },
+          { t: 'Activity', d: '活动信息、容量、策略类型', icon: 'calendar' },
+          { t: 'Registration', d: '报名事实与状态', icon: 'clipboard' },
+          { t: 'Message', d: '站内通知内容', icon: 'envelope' },
+        ].map((x, i) => (
+          <Box key={i} style={{ flex: 1, background: '#F0F5FC', borderRadius: 10, padding: '14px 16px', border: '1px solid #D6E4F7', flexDirection: 'column', gap: 8 }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <FAIcon name={x.icon} style={{ fill: '#1E4FA8', width: 20, height: 20 }} />
+              <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1A2230', fontFamily: 'Arial, sans-serif' }}>{x.t}</Text>
+            </Box>
+            <Text style={{ fontSize: 16, color: '#4A5568' }}>{x.d}</Text>
+          </Box>
+        ))}
+      </Box>
+      {/* 下排：服务与策略、通知 */}
+      <Text style={{ fontSize: 18, color: '#1E4FA8', fontWeight: 'bold', marginTop: 22, marginBottom: 10 }}>业务服务与扩展点（行为职责）</Text>
+      <Box style={{ flexDirection: 'row', gap: 14 }}>
+        {[
+          { t: 'RegistrationService', d: '名额检查、重复校验、审批与取消；依赖策略抽象与事件分发器。', icon: 'cogs' },
+          { t: 'RegistrationPolicy', d: '稳定抽象，仅暴露 decide_status()；两种实现分别处理直接报名与审核报名。', icon: 'puzzle-piece' },
+          { t: 'EventDispatcher → Notifier', d: '发布领域事件，回调 MessageNotifier 写入站内消息，业务与通知解耦。', icon: 'bell' },
+        ].map((x, i) => (
+          <Box key={i} style={{ flex: 1, background: '#F7F9FC', borderRadius: 10, padding: '16px 18px', border: '1px solid #E5E7EB', flexDirection: 'column', gap: 10, minHeight: 132 }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <FAIcon name={x.icon} style={{ fill: '#3D7BD9', width: 22, height: 22 }} />
+              <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230', fontFamily: 'Arial, sans-serif' }}>{x.t}</Text>
+            </Box>
+            <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.5 }}>{x.d}</Text>
+          </Box>
+        ))}
+      </Box>
+      {/* 底部结论 */}
+      <Box style={{ marginTop: 20, background: '#0E3F8C', borderRadius: 8, padding: '14px 22px', flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <FAIcon name='check-circle' style={{ fill: '#FFFFFF', width: 22, height: 22 }} />
+        <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>关联关系：Student / Activity 与 Registration 为一对多；服务依赖抽象而非具体实现。</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, padding: '0 60px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>软件工程 · 实验二 · CampusEvent</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold', fontFamily: 'Arial, sans-serif' }}>05</Text>
+    </Box>
+  </Box>
+</Slide>

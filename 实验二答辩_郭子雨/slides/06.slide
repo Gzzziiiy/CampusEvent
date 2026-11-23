@@ -1,0 +1,59 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Microsoft YaHei, Source Han Sans, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', padding: '0 60px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <Box style={{ width: 34, height: 34, borderRadius: 8, background: '#3D7BD9', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial, sans-serif' }}>02</Text>
+      </Box>
+      <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>设计任务 B · 用策略模式表达变化的报名规则</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '26px 60px 0 60px', flexDirection: 'column' }}>
+      <Text style={{ fontSize: 31, fontWeight: 'bold', color: '#1A2230', paddingBottom: 12, borderBottom: '1px solid #D6DCE5' }}>变化被隔离在策略实现中，主流程保持稳定</Text>
+      <Text style={{ fontSize: 16, color: '#8B97A8', fontFamily: 'Arial, sans-serif', marginTop: 12 }}>RegistrationPolicy 抽象 · 仅暴露 decide_status() · 服务依赖抽象，无按活动类型的条件分支</Text>
+      {/* 双栏对照 */}
+      <Box style={{ flexDirection: 'row', gap: 20, marginTop: 20 }}>
+        <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 12, padding: '20px 22px', border: '1px solid #D6E4F7', flexDirection: 'column', gap: 12, minHeight: 168 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 40, height: 40, borderRadius: 10, background: '#1E4FA8', justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name='bolt' style={{ fill: '#FFFFFF', width: 20, height: 20 }} />
+            </Box>
+            <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>DirectPolicy · 直接报名</Text>
+          </Box>
+          <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.55 }}>提交时立即检查名额并占用，状态直接置为<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>已通过</span>，同时发布报名成功事件。requires_capacity = true。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F7F9FC', borderRadius: 12, padding: '20px 22px', border: '1px solid #E5E7EB', flexDirection: 'column', gap: 12, minHeight: 168 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 40, height: 40, borderRadius: 10, background: '#3D7BD9', justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name='user-check' style={{ fill: '#FFFFFF', width: 20, height: 20 }} />
+            </Box>
+            <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>ReviewPolicy · 管理员审核</Text>
+          </Box>
+          <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.55 }}>提交时置为<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>待审核</span>且不占名额；管理员批准时再次检查名额，通过后才占用。requires_capacity = false。</Text>
+        </Box>
+      </Box>
+      {/* 名额检查论证 */}
+      <Text style={{ fontSize: 18, color: '#1E4FA8', fontWeight: 'bold', marginTop: 20 }}>为什么名额检查是公共规则，而非策略责任？</Text>
+      <Box style={{ flexDirection: 'row', gap: 14, marginTop: 10 }}>
+        {[
+          { n: '1', t: '跨策略共同约束', d: '两种策略都受名额限制，重复实现易不一致。' },
+          { n: '2', t: '占用时机不同', d: '直接报名提交时占，审核报名批准时占，需统一口径。' },
+          { n: '3', t: '新增策略不漏检', d: '公共流程保证抽签等新策略自动具备名额校验。' },
+        ].map((x, i) => (
+          <Box key={i} style={{ flex: 1, flexDirection: 'row', gap: 12, alignItems: 'flex-start', background: '#FFFFFF', borderRadius: 10, padding: '14px 16px', border: '1px solid #E5E7EB' }}>
+            <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#D9534F', fontFamily: 'Arial, sans-serif', lineHeight: 1 }}>{x.n}</Text>
+            <Box style={{ flexDirection: 'column', gap: 6 }}>
+              <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230' }}>{x.t}</Text>
+              <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.45 }}>{x.d}</Text>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ marginTop: 16, background: '#0E3F8C', borderRadius: 8, padding: '12px 22px' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>扩展方式：新增策略类并在策略字典注册，RegistrationService 无需修改 —— 体现开闭原则。</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, padding: '0 60px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>软件工程 · 实验二 · CampusEvent</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold', fontFamily: 'Arial, sans-serif' }}>06</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,52 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Microsoft YaHei, Source Han Sans, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', padding: '0 60px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <Box style={{ width: 34, height: 34, borderRadius: 8, background: '#3D7BD9', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial, sans-serif' }}>04</Text>
+      </Box>
+      <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>云端部署与在线访问</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '24px 60px 0 60px', flexDirection: 'column' }}>
+      <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1A2230', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>部署到阿里云，任意设备可访问</Text>
+      {/* 左：主视觉首页  右：部署要点 */}
+      <Box style={{ flexDirection: 'row', gap: 20, marginTop: 16, flex: 1 }}>
+        <Box style={{ flex: 1.25, flexDirection: 'column', gap: 8 }}>
+          <Box style={{ border: '1px solid #D6E4F7', borderRadius: 8, padding: 5, background: '#FFFFFF', flex: 1, justifyContent: 'center' }}>
+            <Image src="assets/live_home.png" style={{ width: '100%', height: 300, objectFit: 'contain' }} />
+          </Box>
+          <Text style={{ fontSize: 14, color: '#8B97A8' }}>在线首页：两个演示活动、报名方式与实时人数一目了然。</Text>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 12 }}>
+          <Box style={{ background: '#0E3F8C', borderRadius: 10, padding: '14px 18px', flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 15, color: '#9FC0EC' }}>在线访问地址</Text>
+            <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold', fontFamily: 'Arial, sans-serif' }}>121.43.32.48:8001</Text>
+            <Text style={{ fontSize: 14, color: '#D6E4F7' }}>外网 HTTP 200 · 0.13s 响应</Text>
+          </Box>
+          <Box style={{ background: '#F7F9FC', borderRadius: 10, padding: '14px 18px', border: '1px solid #E5E7EB', flexDirection: 'column', gap: 10, flex: 1 }}>
+            {[
+              { icon: 'server', t: '阿里云 ECS · Ubuntu 22.04', d: '华东1节点，2核2G' },
+              { icon: 'layer-group', t: 'gunicorn + systemd', d: '双进程守护，开机自启' },
+              { icon: 'plug', t: '独立端口 8001', d: '与实验一 8000 端口共存' },
+              { icon: 'shield-alt', t: '安全组已放行', d: 'TCP 8001 对外开放' },
+            ].map((x, i) => (
+              <Box key={i} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+                <FAIcon name={x.icon} style={{ fill: '#1E4FA8', width: 20, height: 20 }} />
+                <Box style={{ flexDirection: 'column' }}>
+                  <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230' }}>{x.t}</Text>
+                  <Text style={{ fontSize: 14, color: '#8B97A8' }}>{x.d}</Text>
+                </Box>
+              </Box>
+            ))}
+          </Box>
+        </Box>
+      </Box>
+      <Box style={{ marginTop: 14, background: '#F0F5FC', borderLeft: '4px solid #1E4FA8', padding: '10px 18px' }}>
+        <Text style={{ fontSize: 16, color: '#0E3F8C', lineHeight: 1.5 }}>采用 gunicorn 而非 app.run()：后者是单进程开发服务器且暴露调试器；前者配合 systemd 才具备进程守护与开机自启能力。云端复跑 12 条测试同样全部通过。</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, padding: '0 60px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>软件工程 · 实验二 · CampusEvent</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold', fontFamily: 'Arial, sans-serif' }}>11</Text>
+    </Box>
+  </Box>
+</Slide>
