@@ -4,6 +4,8 @@
 
 技术栈：Python 3 + Flask + SQLite + Jinja2 + 原生 HTML/CSS。
 
+**代码仓库（GitHub）：<https://github.com/Gzzziiiy/CampusEvent>**
+
 **在线访问地址（云服务器）：<http://121.43.32.48:8001>**（阿里云 ECS，7×24 运行；本地运行为 <http://127.0.0.1:5001>）
 
 设计说明见 `docs/DESIGN.md`（含 UML 类图、两张时序图、策略模式与观察者模式说明），需求见 `docs/SRS.md`。
