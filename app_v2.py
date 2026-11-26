@@ -39,10 +39,10 @@ import app as app_module
 app_module.RegistrationService = V2RegistrationService
 app = app_module.create_app()
 
-# 6) 把年级标签注入模板上下文（供页面显示学生年级）
+# 6) 把年级标签与“邮件记录页”开关注入模板上下文
 @app.context_processor
 def inject_grade_helpers():
-    return {"grade_label": GRADE_LABEL}
+    return {"grade_label": GRADE_LABEL, "has_emails": True}
 
 
 # 7) change-v2 新增：邮件记录查看页（不改动 app.py 原有路由）
