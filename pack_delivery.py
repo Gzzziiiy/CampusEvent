@@ -32,10 +32,11 @@ def main():
         shutil.rmtree(DEST)
     os.makedirs(DEST)
 
-    # 1. 源代码目录（app.py/domain.py/repository.py/service.py/requirements/templates/static）
+    # 1. 源代码目录（app.py/domain.py/repository.py/service.py/requirements/templates/static + change-v2 新增文件）
     code_dir = os.path.join(DEST, "源代码")
     os.makedirs(code_dir)
     for f in ["app.py", "domain.py", "repository.py", "service.py",
+              "app_v2.py", "service_v2.py", "migrate_v2.py",
               "requirements.txt", ".gitignore"]:
         src = os.path.join(SRC, f)
         if os.path.exists(src):
@@ -48,6 +49,9 @@ def main():
     os.makedirs(test_dir)
     shutil.copy2(os.path.join(SRC, "tests", "test_app.py"),
                  os.path.join(test_dir, "test_app.py"))
+    if os.path.exists(os.path.join(SRC, "tests", "test_v2.py")):
+        shutil.copy2(os.path.join(SRC, "tests", "test_v2.py"),
+                     os.path.join(test_dir, "test_v2.py"))
 
     # 3. 文档目录（docs 下所有内容 + README + AI_DEV_LOG）
     doc_dir = os.path.join(DEST, "文档")
@@ -86,6 +90,9 @@ def main():
     os.makedirs(deploy_dir)
     shutil.copy2(os.path.join(SRC, "deploy_to_server.py"),
                  os.path.join(deploy_dir, "deploy_to_server.py"))
+    if os.path.exists(os.path.join(SRC, "deploy_v2.py")):
+        shutil.copy2(os.path.join(SRC, "deploy_v2.py"),
+                     os.path.join(deploy_dir, "deploy_v2.py"))
 
     # 6. Git仓库目录（完整 .git）
     git_dir = os.path.join(DEST, "Git仓库")
