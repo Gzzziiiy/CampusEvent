@@ -13,7 +13,10 @@ import domain
 import service
 import service_v2
 import migrate_v2
-from service_v2 import POLICY_GRADE, GRADE_LABEL, V2RegistrationService
+from flask import render_template, session
+from service_v2 import (
+    POLICY_GRADE, GRADE_LABEL, V2RegistrationService, list_email_records,
+)
 
 
 # 1) 扩展报名方式显示标签（原地扩展 dict，不改动 domain.py 文件）
@@ -40,6 +43,17 @@ app = app_module.create_app()
 @app.context_processor
 def inject_grade_helpers():
     return {"grade_label": GRADE_LABEL}
+
+
+# 7) change-v2 新增：邮件记录查看页（不改动 app.py 原有路由）
+@app.route("/emails")
+def emails():
+    # 学生看自己的邮件记录，管理员看全部
+    if session.get("role") == "admin":
+        items = list_email_records()
+    else:
+        items = list_email_records(student_id=session.get("student_id", "S001"))
+    return render_template("emails.html", emails=items)
 
 
 if __name__ == "__main__":

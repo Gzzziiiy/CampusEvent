@@ -12,6 +12,7 @@
   <nav>
     <a href="{{ url_for('index') }}">活动列表</a>
     <a href="{{ url_for('messages') }}">站内消息</a>
+    <a href="{{ url_for('emails') }}">邮件记录</a>
     {% if is_admin %}<a href="{{ url_for('admin') }}">管理后台</a>{% endif %}
   </nav>
   <form class="switcher" method="post" action="{{ url_for('switch_role') }}">

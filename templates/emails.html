@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}邮件记录 - CampusEvent{% endblock %}
+{% block content %}
+<h1>模拟邮件记录</h1>
+<p class="muted">change-v2 新增：报名通过、审核通过/拒绝时，系统通过 MockEmailSender 模拟发送邮件，记录如下。</p>
+{% for e in emails %}
+<section class="card {% if e.status != 'sent' %}unread{% endif %}">
+  <p><strong>{{ e.subject }}</strong> ｜ 收件人：{{ e.recipient }}（{{ e.student_id }}）</p>
+  <p>{{ e.content }}</p>
+  <p class="muted">发送时间：{{ e.sent_at }} ｜ 状态：{{ '已发送' if e.status == 'sent' else '发送失败' }}</p>
+</section>
+{% else %}
+<p>暂无邮件记录。</p>
+{% endfor %}
+{% endblock %}
