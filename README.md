@@ -102,6 +102,48 @@ ccaf329 design: 先完成CampusEvent设计材料(SRS/类图/时序图/模式决�
 - `baseline-v1`：初始验收版本（指向 `6de8b84`）。
 - 需求变更将在 `change-v2` 分支完成，最终打标签 `change-v2`。
 
+## 九、change-v2 需求变更说明
+
+基于教师发布的变更单 CR-01（年级限定报名）与 CR-02（邮件通知），
+以“新增文件、不改动既有代码”的方式扩展系统：
+
+| 变更 | 内容 | 实现文件 |
+|---|---|---|
+| CR-01 | `Student` 增加 `grade` 字段；新增“年级限定直接报名”策略，仅大二、大三可报名 | `migrate_v2.py`、`service_v2.py` |
+| CR-02 | 新增模拟邮件通知（`MockEmailSender` + `EmailNotifier`），失败留痕不回滚 | `service_v2.py` |
+
+**启动方式（网址/端口不变，仅 WSGI 入口由 app 改为 app_v2）**：
+
+```powershell
+.\env_flask\Scripts\python.exe app_v2.py
+```
+
+**change-v2 变更测试（共 22 条：原有 C1~C10 + 新增 CR1/CR2）**：
+
+```powershell
+.\env_flask\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+预期：`Ran 22 tests ... OK`。
+
+**change-v2 交付材料索引**：
+
+| 材料 | 文件 |
+|---|---|
+| 需求变更说明（SRS v2） | `docs/SRS_v2.md` |
+| 变更设计文档（类图/时序图/用例） | `docs/DESIGN_v2.md` |
+| 变更验收测试记录 | `docs/TEST_RECORD_v2.md` |
+| 变更实验报告（含 10 张验收截图） | `docs/实验报告_v2.docx` / `实验报告_v2.md` |
+| 验收截图说明 | `docs/验收截图说明_v2.md` |
+| 现场验收截图（10 张） | `docs/screenshots/v2/` |
+| 变更自动化测试 | `tests/test_v2.py`（CR1-01~05、CR2-01~05） |
+| 变更部署脚本 | `deploy_v2.py` |
+
+- 原有 `app.py` 入口与 `tests/test_app.py`（C1~C10）保持不变，仍可独立运行。
+- 变更在 `change-v2` 分支完成，打标签 `change-v2`；`baseline-v1` 保持不变。
+
+
+
 ## 八、云服务器部署
 
 访问地址：<http://121.43.32.48:8001>

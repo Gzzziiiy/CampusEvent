@@ -13,6 +13,7 @@
       <select name="policy_type">
         <option value="direct" {% if activity.policy_type == 'direct' %}selected{% endif %}>直接报名</option>
         <option value="review" {% if activity.policy_type == 'review' %}selected{% endif %}>管理员审核</option>
+        <option value="grade" {% if activity.policy_type == 'grade' %}selected{% endif %}>年级限定直接报名</option>
       </select>
     </label>
     <button type="submit">保存</button>
