@@ -85,13 +85,12 @@ POLICIES[POLICY_GRADE] = GradePolicy()
 class MockEmailSender:
     """模拟邮件发送器：不接入真实邮件服务器，只记录并返回结果。
 
-    可通过 FAIL_ALWAYS 开关模拟发送失败，用于 CR2-03 的验证。
+    可通过环境变量 MOCK_EMAIL_FAIL=1 模拟发送失败，用于 CR2-03 的验证
+    （在云服务器上用该环境变量控制，重启服务后稳定生效）。
     """
 
-    FAIL_ALWAYS = False  # 测试时可临时置 True 模拟故障
-
     def send(self, recipient, subject, content):
-        if self.FAIL_ALWAYS:
+        if os.environ.get("MOCK_EMAIL_FAIL") == "1":
             raise RuntimeError("模拟邮件发送失败（MockEmailSender）")
         return {
             "recipient": recipient,
@@ -152,7 +151,17 @@ class EmailNotifier:
         recipient = self._recipient(event.student_id)
         subject = subject_map[event.kind]
         content = self._content(event)
-        result = self.sender.send(recipient, subject, content)
+        try:
+            result = self.sender.send(recipient, subject, content)
+            status = result["status"]
+            sent_at = result["sent_at"]
+        except Exception as exc:
+            # 发送失败：写一条 failed 记录留痕，报名事务不回滚
+            status = "failed"
+            sent_at = repo.now_text()
+            repo.record_notification_failure(
+                f"{event.kind}:{event.registration_id}", exc
+            )
 
         _insert_email_record({
             "email_id": new_id("E"),
@@ -161,8 +170,8 @@ class EmailNotifier:
             "recipient": recipient,
             "subject": subject,
             "content": content,
-            "status": result["status"],
-            "sent_at": result["sent_at"],
+            "status": status,
+            "sent_at": sent_at,
             "event_key": f"{event.kind}:{event.registration_id}",
         })
 

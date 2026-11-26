@@ -7,7 +7,7 @@
 <section class="card {% if e.status != 'sent' %}unread{% endif %}">
   <p><strong>{{ e.subject }}</strong> ｜ 收件人：{{ e.recipient }}（{{ e.student_id }}）</p>
   <p>{{ e.content }}</p>
-  <p class="muted">发送时间：{{ e.sent_at }} ｜ 状态：{{ '已发送' if e.status == 'sent' else '发送失败' }}</p>
+  <p class="muted">发送时间：{{ e.sent_at }} ｜ 状态：{% if e.status == 'sent' %}已发送{% elif e.status == 'failed' %}<span class="tag">发送失败</span>{% else %}{{ e.status }}{% endif %}</p>
 </section>
 {% else %}
 <p>暂无邮件记录。</p>
